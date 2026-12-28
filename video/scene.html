@@ -1,0 +1,61 @@
+<!doctype html><meta charset="utf-8"><title>Eyelend demo</title>
+<style>
+@font-face{font-family:B;src:url(../website/fonts/Bricolage-600SemiBold.ttf);font-weight:600}@font-face{font-family:B;src:url(../website/fonts/Bricolage-800ExtraBold.ttf);font-weight:800}
+*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;background:#0a0a0a;color:#fff;font:600 40px/1.2 B;position:relative}
+.abs{position:absolute}.big{position:absolute;font-weight:800;font-size:150px;line-height:.98;letter-spacing:-.04em;white-space:nowrap}
+#flood{width:4600px;height:4600px;border-radius:50%;background:#ffd400;left:-2300px;top:-2300px}
+.laptop{position:absolute;width:1000px}.lscreen{position:relative;height:600px;background:#101010;border:22px solid #262626;border-radius:26px 26px 0 0;overflow:hidden}.lbase{height:24px;background:#3d3d3d;border-radius:0 0 26px 26px;margin:0 -46px}
+.phone{position:absolute;width:300px;height:620px;background:#262626;border:5px solid #4b4b4b;border-radius:44px}.phone i{position:absolute;left:50px;top:60px;width:190px;height:190px;border-radius:50%;background:#0a0a0a}
+#eye{width:300px;height:300px;left:0;top:0}
+.chip{position:absolute;font-weight:800;letter-spacing:-.03em;font-size:96px;white-space:nowrap}
+.menu{position:absolute;background:#fff;color:#0a0a0a;border-radius:18px;padding:14px;width:520px;font-size:32px}.menu div{padding:14px 20px;border-radius:10px;position:relative}
+.node{position:absolute;background:#ffd400;color:#0a0a0a;font-weight:800;font-size:64px;letter-spacing:-.03em;padding:44px 56px;border-radius:18px 56px;white-space:nowrap}.wire{position:absolute;height:10px;background:repeating-linear-gradient(90deg,#ffd400 0 22px,transparent 22px 44px)}
+</style>
+<body>
+<div id="s0"><div class="big" id="h1" style="left:110px;top:110px">Webcam broken?</div><div class="big" id="h2" style="left:110px;top:110px">Or no webcam at all?</div>
+<div class="laptop" id="lap" style="left:460px;top:390px"><div class="lscreen"><div id="none" style="height:100%;display:grid;place-items:center;color:#8f8f8a;font-size:44px">No camera found</div></div><div class="lbase"></div></div></div>
+<div id="s1"><div class="big" id="h3" style="left:110px;top:400px;font-size:200px">Use your<br>phone.</div></div>
+<div id="s2"><img id="app" class="abs" src="../website/public/images/app-pair.png" style="width:1180px;left:90px;top:200px;border-radius:18px"><div class="chip" id="c1" style="left:90px;top:64px">Scan once.</div></div>
+<div class="phone" id="ph" style="left:1420px;top:250px"><i></i></div>
+<div class="abs" id="beam" style="background:#ffd400;opacity:.6;height:16px;width:326px;left:153px;top:430px"></div>
+<div id="flood" class="abs"></div>
+<div id="s3" style="color:#0a0a0a"><div class="laptop" id="lap2" style="left:90px;top:210px;width:1120px"><div class="lscreen" style="height:674px" id="view"></div><div class="lbase"></div></div>
+<div class="menu" id="menu" style="left:150px;top:560px"><div>Integrated Camera</div><div id="pick"><span id="pickbg" class="abs" style="inset:0;background:#ffd400;border-radius:10px"></span><span style="position:relative">Eyelend Camera</span></div></div>
+<div class="chip a" style="left:1330px;top:236px">Zoom</div><div class="chip a" style="left:1330px;top:372px">Meet</div><div class="chip a" style="left:1330px;top:508px">Discord</div><div class="chip a" style="left:1330px;top:644px">OBS</div></div>
+<div id="s4"><div class="abs" style="inset:0;background:#0a0a0a" id="black"></div><div class="big" id="w1" style="left:110px;top:120px">Stays on your Wi-Fi.</div>
+<div class="node" id="n1" style="left:110px;top:440px">Phone</div><div class="wire" id="r1" style="left:420px;top:514px;width:370px"></div><div class="node" id="n2" style="left:800px;top:440px">Wi-Fi</div><div class="wire" id="r2" style="left:1090px;top:514px;width:390px"></div><div class="node" id="n3" style="left:1490px;top:440px">Your PC</div>
+<div class="chip" id="w2" style="left:110px;top:780px;font-size:110px">No account.</div><div class="chip" id="w3" style="left:860px;top:780px;font-size:110px;color:#ffd400">No watermark.</div></div>
+<div id="s5" style="color:#0a0a0a"><div class="abs" id="end" style="inset:0;background:#ffd400"></div><div class="big" id="e1" style="left:800px;top:300px;font-size:230px">Eyelend</div><div class="abs" id="e2" style="left:812px;top:560px;font-size:58px">Free and open source</div><div class="abs" id="e3" style="left:812px;top:660px;font-size:44px;background:#0a0a0a;color:#fff;padding:18px 30px;border-radius:14px 34px">eyelend.edgebrainsoftware.com</div><div class="abs" id="e4" style="left:812px;top:780px;font-size:36px">A product of EdgeBrain Software</div></div>
+<svg id="eye" class="abs" viewBox="0 0 512 512"><path id="lid" fill="#FFD400" d="M100 68H256A188 188 0 0 1 444 256V412A32 32 0 0 1 412 444H256A188 188 0 0 1 68 256V100A32 32 0 0 1 100 68Z"/><g id="pupil"><circle id="iris" cx="256" cy="256" r="112" fill="#0A0A0A"/><circle cx="296" cy="216" r="34" fill="#FFF"/></g></svg>
+<script src="../website/node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+(async()=>{const svg=await window.sceneSvg;document.querySelector('#view').innerHTML=svg.replace('width="1280" height="720"','style="width:100%;height:100%" preserveAspectRatio="xMidYMid slice"');
+const t=window.tl=gsap.timeline({paused:true,defaults:{ease:'power3.out',duration:.45}}),S=gsap.set;
+const eyeAt=(cx,cy,size)=>({x:cx-150,y:cy-150,scale:size/300});
+S('#h2,#s1,#s2,#s3,#s4,#s5,#beam',{autoAlpha:0});S('#eye',{...eyeAt(1570,1500,200)});S('#ph',{y:1000});S('#flood',{scale:0,x:960,y:540});
+// 0.3 webcam broken
+t.from('#h1',{y:90,autoAlpha:0},.1).from('#lap',{y:240,autoAlpha:0,duration:.6},.1).to('#none',{autoAlpha:.25,duration:.12,repeat:5,yoyo:true,ease:'none'},.7)
+.to('#h1',{y:-90,autoAlpha:0,duration:.25},1.25).fromTo('#h2',{y:90,autoAlpha:0},{y:0,autoAlpha:1},1.35)
+// 2.6 use your phone
+.to('#s0',{x:-500,autoAlpha:0,duration:.35,ease:'power2.in'},2.4).set('#s1',{autoAlpha:1},2.6).from('#h3',{y:140,autoAlpha:0},2.62).to('#ph',{y:0,duration:.6},2.5).to('#eye',{...eyeAt(1570,410,176),duration:.6},2.5)
+.to('#pupil',{x:-44,y:6,duration:.25},3.2)
+// 3.85 scan
+.to('#s1',{autoAlpha:0,x:-300,duration:.3,ease:'power2.in'},3.65).set('#s2',{autoAlpha:1},3.8).from('#app',{x:-300,autoAlpha:0,duration:.55},3.8).from('#c1',{y:60,autoAlpha:0},6.15)
+.to('#ph',{x:-20,rotation:-5,duration:.5},4.9).to('#eye',{x:'-=33',y:'+=1',duration:.5},4.9).set('#beam',{autoAlpha:.6},5.3).fromTo('#beam',{y:-40},{y:330,duration:.8,ease:'sine.inOut'},5.3).set('#beam',{autoAlpha:0},6.12)
+// 7.2 the eye jumps, yellow flood
+.to('#pupil',{x:0,y:0,duration:.2},7).to('#eye',{x:650-150,duration:.62,ease:'power1.inOut'},7.1).to('#eye',{y:60-150,scale:1,duration:.3,ease:'power2.out'},7.1).to('#eye',{y:206-150,scale:.42,duration:.32,ease:'power2.in'},7.4)
+.set('#flood',{x:650,y:206},7.1).to('#flood',{scale:1,duration:.55,ease:'power2.in'},7.66).to('#s2,#ph',{autoAlpha:0,duration:.2},8.0).set('#s3',{autoAlpha:1},7.95).from('#lap2',{y:60,autoAlpha:0,duration:.35},7.95)
+.to('#lid',{fill:'#fff',duration:.2},7.9)
+.from('#menu',{y:50,autoAlpha:0,duration:.3},8.15).fromTo('#pickbg',{scaleX:0,transformOrigin:'0 50%'},{scaleX:1,duration:.25},8.65).to('#menu',{autoAlpha:0,y:40,duration:.25,ease:'power2.in'},9.6)
+.from('.a',{x:160,autoAlpha:0,duration:.35,stagger:{each:.5}},9.45)
+.fromTo('#hand',{rotation:-7,svgOrigin:'850 660'},{rotation:9,svgOrigin:'850 660',duration:.32,repeat:12,yoyo:true,ease:'sine.inOut'},8.0).fromTo('#person',{y:3},{y:-3,duration:.9,repeat:4,yoyo:true,ease:'sine.inOut'},8.0)
+// 11.85 stays local
+.set('#s4',{autoAlpha:1},11.6).fromTo('#black',{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:.4,ease:'power3.inOut'},11.55).to('#eye',{autoAlpha:0,duration:.15},11.7)
+.from('#w1',{y:90,autoAlpha:0},11.85).from('#n1',{y:70,autoAlpha:0},12.0).from('#r1',{clipPath:'inset(0 100% 0 0)',duration:.35},12.25).from('#n2',{y:70,autoAlpha:0},12.4).from('#r2',{clipPath:'inset(0 100% 0 0)',duration:.35},12.65).from('#n3',{y:70,autoAlpha:0},12.8)
+.to('#r1,#r2',{backgroundPosition:'264px 0',duration:2.9,ease:'none'},12.6).from('#w2',{y:80,autoAlpha:0},13.75).from('#w3',{y:80,autoAlpha:0},14.5)
+// 15.65 end card
+.set('#s5',{autoAlpha:1},15.4).fromTo('#end',{clipPath:'circle(0px at 470px 540px)'},{clipPath:'circle(1900px at 470px 540px)',duration:.55,ease:'power2.in'},15.4)
+.set('#lid',{fill:'#0a0a0a'},15.5).set('#iris',{fill:'#ffd400'},15.5).set('#eye',{...eyeAt(470,540,200),autoAlpha:1},15.55).to('#eye',{scale:1.75,duration:.6,ease:'back.out(1.6)'},15.6)
+.from('#e1',{x:-120,autoAlpha:0},15.75).from('#e2',{y:40,autoAlpha:0},16.3).from('#e3',{y:40,autoAlpha:0},17.1).from('#e4',{y:40,autoAlpha:0},17.4).to('#pupil',{x:34,y:-10,duration:.3},17.6).to('#pupil',{x:0,y:0,duration:.3},18.9).to({},{duration:.1},20.4);
+await Promise.all([document.fonts.load('800 20px B'),document.fonts.load('600 20px B'),document.querySelector('#app').decode()]);window.ready=true})();
+</script>

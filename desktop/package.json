@@ -1,0 +1,80 @@
+{
+  "name": "eyelend",
+  "productName": "Eyelend",
+  "version": "1.0.0",
+  "description": "Use your phone as a webcam over your own Wi-Fi. Free, local, open source.",
+  "author": "Faris (@farixdev)",
+  "homepage": "https://github.com/farixdev/eyelend",
+  "license": "MIT",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "assets": "electron scripts/assets.js",
+    "camera": "bash ../camera/build.sh",
+    "test": "node --test test/*.test.js",
+    "test:e2e": "electron test/e2e.js",
+    "dist": "electron-builder --win nsis --x64 --publish never",
+    "test:packaged": "node test/packaged.js"
+  },
+  "build": {
+    "appId": "dev.farisx.eyelend",
+    "productName": "Eyelend",
+    "copyright": "Copyright (c) 2026 Faris (@farixdev)",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**",
+      "ui/**",
+      "package.json",
+      "!node_modules/koffi/{doc,vendor,lib}/**",
+      "!**/*.{cc,hh,h,lib,def,map}"
+    ],
+    "asarUnpack": [
+      "node_modules/koffi/**",
+      "node_modules/@koromix/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../camera/build",
+        "to": "camera",
+        "filter": [
+          "*.dll"
+        ]
+      },
+      {
+        "from": "../LICENSE",
+        "to": "LICENSE.txt"
+      }
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Eyelend-Setup-${version}.${ext}",
+      "include": "build/installer.nsh",
+      "license": "../LICENSE",
+      "runAfterFinish": true
+    }
+  },
+  "dependencies": {
+    "koffi": "^3.5.1",
+    "qrcode": "^1.5.4",
+    "selfsigned": "^5.5.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@expo-google-fonts/bricolage-grotesque": "^0.4.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

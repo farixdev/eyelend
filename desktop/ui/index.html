@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self' blob: mediastream:">
+<title>Eyelend</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="mark.svg" alt="" width="22" height="22"><b>Eyelend</b>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="camera" aria-selected="true">Camera</button>
+    <button role="tab" data-tab="how" aria-selected="false">How it works</button>
+    <button role="tab" data-tab="settings" aria-selected="false">Settings</button>
+  </nav>
+</header>
+<div id="alerts" role="status"></div>
+
+<main id="tab-camera">
+  <section id="stage">
+    <video id="live" muted playsinline aria-label="Live picture from your phone"></video>
+    <div id="idle" hidden>
+      <img src="mark.svg" alt="" width="88" height="88">
+      <h1 id="idle-title"></h1><p id="idle-text"></p>
+      <button class="primary" data-act="add">Add another phone</button>
+    </div>
+    <div id="pair" hidden>
+      <div class="qr" id="qr" role="img" aria-label="Pairing QR code"></div>
+      <div class="pair-text">
+        <h1>Scan this with your phone</h1>
+        <ol>
+          <li>Put your phone and this PC on the same Wi-Fi.</li>
+          <li>Open Eyelend on your phone and tap <b>Scan QR code</b>.</li>
+          <li>Pick <b>Eyelend Camera</b> in Zoom, Meet, OBS or any app.</li>
+        </ol>
+        <p>You only do this once per phone. The code changes every two minutes.</p>
+        <div class="row"><button class="dark" data-act="get-app">Get the phone app</button><button class="line" data-act="cancel" id="pair-cancel">Close</button></div>
+      </div>
+    </div>
+    <div id="hud" hidden><span class="dot"></span><span id="hud-text"></span></div>
+  </section>
+  <aside>
+    <section id="controls" hidden>
+      <h2>Phone controls</h2>
+      <div class="grid"><button data-cmd="flip">Switch camera</button><button data-cmd="torch" id="torch" aria-pressed="false">Light</button></div>
+      <label class="slider" id="zoom-row">Zoom <output id="zoom-out">1.0×</output><input type="range" id="zoom" min="1" max="4" step="0.1" value="1"></label>
+    </section>
+    <section>
+      <h2>Picture</h2>
+      <div class="field"><span>Quality</span><div class="seg" data-set="quality"><button value="720">720p</button><button value="1080">1080p</button></div></div>
+      <div class="field"><span>Frames per second</span><div class="seg" data-set="fps"><button value="30">30</button><button value="60">60</button></div></div>
+      <label class="field"><span>Mirror</span><input type="checkbox" data-toggle="mirror"></label>
+      <label class="field"><span>Fill the frame<small>Crops the edges instead of adding black bars</small></span><input type="checkbox" data-toggle="fill"></label>
+    </section>
+    <section>
+      <h2>Phones</h2>
+      <ul id="devices"></ul>
+      <button class="line wide" data-act="add">Add a phone</button>
+    </section>
+    <section id="users"><h2>Using the camera now</h2><p id="clients"></p></section>
+  </aside>
+</main>
+
+<main id="tab-how" hidden class="page">
+  <h1>Your phone lends its eye to your PC</h1>
+  <p class="lead">Video goes straight from your phone to this computer over your own Wi-Fi. There is no account, no server and no internet connection involved.</p>
+  <div class="flow"><div><b>Phone</b>The app films with your phone's camera.</div><i></i><div><b>Your Wi-Fi</b>Encrypted video, sent directly.</div><i></i><div><b>This PC</b>Eyelend receives every frame.</div><i></i><div class="hot"><b>Any app</b>Choose “Eyelend Camera”.</div></div>
+  <h2>If something is not working</h2>
+  <dl>
+    <dt>The phone cannot find this PC</dt><dd>Check that both are on the same Wi-Fi name. Guest networks often block devices from seeing each other. If Windows asks about the firewall, allow Eyelend.</dd>
+    <dt>Eyelend Camera is missing in an app</dt><dd>Close that app fully and open it again. It reads the camera list when it starts. The Windows “Camera” app from the Store does not support this type of camera on Windows 10.</dd>
+    <dt>The picture stutters</dt><dd>Move closer to the router, use 5 GHz Wi-Fi, or switch to 720p.</dd>
+    <dt>The app shows an “Open Eyelend” picture</dt><dd>Eyelend is not running on this PC, or your phone is not connected yet.</dd>
+    <dt>The phone stops when its screen locks</dt><dd>Android and iOS only let an app film while it is open. Keep Eyelend on screen; it stops the phone from sleeping.</dd>
+  </dl>
+</main>
+
+<main id="tab-settings" hidden class="page">
+  <h1>Settings</h1>
+  <label class="field"><span>Start with Windows<small id="login-note">Keeps your phone ready as a camera without opening Eyelend first</small></span><input type="checkbox" data-toggle="login"></label>
+  <label class="field"><span>Keep running when closed<small>Eyelend stays next to the clock when you close this window</small></span><input type="checkbox" data-toggle="tray"></label>
+  <div class="field"><span>Virtual camera<small id="cam-state"></small></span><button class="line" data-act="repair">Repair</button></div>
+  <div class="field"><span>This PC<small id="pc-state"></small></span></div>
+  <h2>About</h2>
+  <p>Eyelend <span id="version"></span> is free, open source software under the MIT License. It collects nothing.</p>
+  <p class="made">Made by Faris, <button class="link" data-open="github">@farixdev on GitHub</button></p>
+  <p>A product of <button class="link" data-open="edgebrain">EdgeBrain Software</button></p>
+  <p><button class="link" data-open="site">Website and guides</button></p>
+  <p><button class="link" data-open="repo">Source code</button></p>
+</main>
+<footer>Made by Faris, <button class="link" data-open="github">@farixdev on GitHub</button><span>A product of <button class="link" data-open="edgebrain">EdgeBrain Software</button></span></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+<rect width="1280" height="720" fill="#EFE9DC"/>
+<rect x="0" y="560" width="1280" height="160" fill="#D9CFBA"/>
+<rect x="830" y="70" width="330" height="250" rx="10" fill="#fff"/><path d="M830 320V190l90-70 80 90 60-46 100 84v72z" fill="#FFD400"/><circle cx="1090" cy="135" r="26" fill="#0A0A0A"/><rect x="830" y="70" width="330" height="250" rx="10" fill="none" stroke="#0A0A0A" stroke-width="10"/>
+<rect x="70" y="250" width="260" height="14" fill="#0A0A0A"/><rect x="92" y="150" width="30" height="100" fill="#FFD400"/><rect x="126" y="130" width="26" height="120" fill="#0A0A0A"/><rect x="156" y="164" width="34" height="86" fill="#fff"/><path d="M214 150l26-8 22 104-26 6z" fill="#8A8371"/>
+<g><path d="M108 560h104l-14 110h-76z" fill="#0A0A0A"/><path d="M160 562c-8-90-60-120-100-128 8 70 44 116 100 128zM160 562c0-110 40-160 96-180 6 90-30 150-96 180zM158 562c-26-70-20-130 6-190 26 60 24 130-6 190z" fill="#3E6B4A"/></g>
+<g id="person"><path d="M388 720c6-150 86-226 232-226s226 76 232 226z" fill="#FFD400"/><path d="M560 420h120v92c-20 40-100 40-120 0z" fill="#A86B43"/><path d="M548 500c24 48 120 48 144 0l20 10c-26 74-158 74-184 0z" fill="#0A0A0A"/>
+<path d="M500 300c-14-130 46-196 124-196s140 62 122 200c-4 40-12 70-20 90H516c-10-22-14-54-16-94z" fill="#171310"/><path d="M528 286c0-70 34-104 92-104s94 34 94 104c0 96-40 158-94 158s-92-62-92-158z" fill="#C98A5B"/><path d="M524 292c30-14 84-44 100-92 20 44 60 74 94 84 6-90-32-138-98-138s-104 50-96 146z" fill="#171310"/>
+<circle cx="582" cy="306" r="9" fill="#171310"/><circle cx="660" cy="306" r="9" fill="#171310"/><path d="M588 366c18 28 48 28 66 0" fill="none" stroke="#171310" stroke-width="8" stroke-linecap="round"/></g>
+<g id="hand"><path d="M806 640c50-40 76-130 78-214l64 4c4 110-20 230-84 290z" fill="#FFD400"/><path d="M880 430c-14-40-22-70-20-98 1-14 18-14 21 0l10 46 0-82c0-15 20-15 22 0l4 78 10-74c2-14 21-12 20 3l-5 78 20-56c5-13 22-7 19 7-8 40-18 66-26 100z" fill="#C98A5B"/></g>
+</svg>

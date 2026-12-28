@@ -1,0 +1,15 @@
+.tools/
+node_modules/
+desktop/dist/
+camera/build/
+mobile/build/
+release/
+*.log
+mobile/android/key.properties
+*.jks
+.DS_Store
+website/.next/
+*.tsbuildinfo
+video/*.mp4
+video/.scene.tmp.html
+__pycache__/
