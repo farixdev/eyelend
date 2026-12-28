@@ -4,7 +4,7 @@
 
 Use your phone as a webcam for your PC, over your own Wi-Fi. Free, open source, and fully local: no account, no ads, no watermark. After you download it, it needs no internet.
 
-**[Download for Windows](https://github.com/farixdev/eyelend/releases/download/v1.0.0/Eyelend-Setup-1.0.0.exe)** | **[Download for Android](https://github.com/farixdev/eyelend/releases/download/v1.0.0/Eyelend-1.0.0-android.apk)** | [Website](https://eyelend.edgebrainsoftware.com) | [User guide](https://eyelend.edgebrainsoftware.com/docs)
+**[Download for Windows](https://github.com/farixdev/eyelend/releases/download/v1.0.0/Eyelend-Setup-1.0.0.exe)** | **[Download for Android](https://github.com/farixdev/eyelend/releases/download/v1.0.0/Eyelend-1.0.0-android.apk)** | [Website](https://eyelend.edgebrainsoftware.com) | [User guide](https://eyelend.edgebrainsoftware.com/docs) | [20-second video](https://youtu.be/huDjC0xEAak)
 
 ![The Eyelend window on Windows with a live phone picture and its controls](website/public/images/app-live.png)
 

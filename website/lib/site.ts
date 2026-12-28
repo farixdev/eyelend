@@ -15,7 +15,7 @@ export const site = {
   updated: "2026-12-28",
   // Paste the YouTube video id here (the part after watch?v=) and the site
   // switches from the hosted file to a YouTube player.
-  youtubeId: "",
+  youtubeId: "huDjC0xEAak",
 };
 
 export const downloads = {

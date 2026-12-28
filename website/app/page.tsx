@@ -100,7 +100,8 @@ export default function Home() {
           faqLd(homeFaq),
           {
             "@context": "https://schema.org", "@type": "VideoObject", name: "Eyelend: use your phone as a webcam", description: "How to use a phone as a wireless webcam for a Windows PC with Eyelend.", thumbnailUrl: `${site.url}/demo/poster.jpg`, uploadDate: `${site.updated}T12:00:00+05:00`, duration: "PT20S",
-            ...(site.youtubeId ? { embedUrl: `https://www.youtube.com/embed/${site.youtubeId}` } : { contentUrl: `${site.url}/demo/eyelend-demo.mp4` }),
+            contentUrl: `${site.url}/demo/eyelend-demo.mp4`,
+            ...(site.youtubeId && { embedUrl: `https://www.youtube.com/embed/${site.youtubeId}` }),
           },
         ]}
       />
